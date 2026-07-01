@@ -1,15 +1,24 @@
 import socket
 
-def scan_port(ip, port):
+target = input("Enter IP or domain: ")
+port_start = int(input("Start port: "))
+port_end = int(input("End port: "))
+
+
+def port_scanner(target, port_start, port_end):
   try:
-    sock = socket.socket()
-    sock.settimeout(10)
+    ip = socket.gethostbyname(target)
 
-    result = sock.connect_ex((ip, port))
-  finally:
-    sock.close()
+    print(f"Scanning started {ip}")
 
-  return result ==0
+    for port in range(port_start, port_end + 1):
+      sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+      sock.settimeout(1)
+      result = sock.connect_ex((ip, port))
+      if result == 0:
+        print("Port {} is open".format(port))
+      sock.close()
+  except gaierror as e:
+    print(f'Something went wrong: {e}')
 
-def open_ports(ip, port):
-  pass
+port_scanner(target, port_start, port_end)

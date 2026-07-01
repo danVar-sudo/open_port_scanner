@@ -1,11 +1,8 @@
-from scanner import scan_port
+#!/usr/bin/env python3
+
+from scanner import *
 import pyfiglet
 
-banner = pyfiglet.figlet_format("TCP PORT SCANNER")
+print(pyfiglet.figlet_format("PORT SCANNER"))
 
-target = input("Enter IP or domain: ")
-start = int(input("Start port: "))
-end = int(input("End port: "))
-
-print(banner)
-print(scan_port(f"{target}", start))
+port_scanner(f"{target}", port_start, port_end)
